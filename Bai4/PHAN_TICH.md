@@ -31,11 +31,9 @@ Mũi tên `next` đi từ trái sang phải; mũi tên `prev` đi từ phải sa
 ### Ba node trước khi xóa
 
 ```text
-head                                      tail
- |                                          |
- v                                          v
-None <-prev- [A] <-prev- [B] <-prev- [C] -next-> None
-None <-next- [A] -next-> [B] -next-> [C] -next-> None
+
+None <-prev- [A](head) <-prev- [B] <-prev- [C](tail) -next-> None
+None <-next- [A](head) -next-> [B] -next-> [C](tail) -next-> None
 ```
 
 ### `remove_first` với ba node
