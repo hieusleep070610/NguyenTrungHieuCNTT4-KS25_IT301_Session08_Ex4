@@ -1,27 +1,27 @@
 # Phân tích và thiết kế: lịch sử xem Galaxy Play
 
-Lịch sử là danh sách liên kết đôi có `head` trỏ mục cũ nhất, `tail` trỏ mục mới nhất và `size` đếm số node. Mỗi node có `prev` và `next`; danh sách không lưu các mục bằng list Python. Sức chứa tối đa là 6 mục.
+Lịch sử là danh sách liên kết đôi có head trỏ mục cũ nhất, tail trỏ mục mới nhất và size đếm số node. Mỗi node có prev và next; danh sách không lưu các mục bằng list Python. Sức chứa tối đa là 6 mục.
 
 ## 1. Input / Output
 
 | Chức năng | Input | Kết quả khi hợp lệ | Trường hợp lỗi / bẫy |
 |---|---|---|---|
-| Xem lịch sử | Chọn `1`, sau đó chọn thứ tự `1` hoặc `2` | `1`: in từ `tail` về `head` (mới nhất trước); `2`: in từ `head` đến `tail` (cũ nhất trước); in tiếp `<size> mục` | Chọn thứ tự khác `1`/`2`: `Lựa chọn không hợp lệ.` |
-| Xem một phim | Chọn `2`; nhập chuỗi tên phim | Tên được bỏ khoảng trắng hai đầu, thêm cuối và thông báo `Đã ghi <tên> vào lịch sử.` | Rỗng hoặc dài hơn 40 ký tự: `Lỗi: Tên phim phải có từ 1 đến 40 ký tự`. Nếu đã có 6 mục, xóa mục cũ nhất và in thêm `Đã bỏ mục cũ nhất: <tên>.` |
-| Xóa mục vừa xem | Chọn `3` | Xóa `tail`, in `Đã xóa <tên> khỏi lịch sử.` | Lịch sử rỗng: nghiệp vụ báo `ValueError("Lịch sử xem đang trống")`; CLI in `Lỗi: Lịch sử xem đang trống`. |
-| Nhập mục cũ | Chọn `4`; nhập tên | Nếu còn chỗ, thêm vào đầu (`head`) và in `Đã nhập <tên> vào đầu lịch sử.` | Tên rỗng hoặc dài hơn 40: `Lỗi: Tên phim phải có từ 1 đến 40 ký tự`. Tên hợp lệ nhưng đã đủ 6 mục: `Lỗi: Lịch sử đã đủ 6 mục, không nhập thêm mục cũ`. Tên được kiểm tra trước giới hạn. |
-| Thoát | Chọn `5` | In `Hẹn gặp lại trên Galaxy Play!` và kết thúc | — |
-| Chọn chức năng | Số từ `1` đến `5` | Chuyển tới chức năng tương ứng | Không chuyển được chữ thành số: `Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5.` Số ngoài khoảng: `Lựa chọn không hợp lệ.` |
+| Xem lịch sử | Chọn 1, sau đó chọn thứ tự 1 hoặc 2 | 1: in từ tail về head (mới nhất trước); 2: in từ head đến tail (cũ nhất trước); in tiếp `<size> mục` | Chọn thứ tự khác 1/2: Lựa chọn không hợp lệ. |
+| Xem một phim | Chọn 2; nhập chuỗi tên phim | Tên được bỏ khoảng trắng hai đầu, thêm cuối và thông báo Đã ghi `<tên>` vào lịch sử. | Rỗng hoặc dài hơn 40 ký tự: Lỗi: Tên phim phải có từ 1 đến 40 ký tự. Nếu đã có 6 mục, xóa mục cũ nhất và in thêm Đã bỏ mục cũ nhất: `<tên>`. |
+| Xóa mục vừa xem | Chọn 3 | Xóa tail, in Đã xóa `<tên>` khỏi lịch sử. | Lịch sử rỗng: nghiệp vụ báo ValueError("Lịch sử xem đang trống"); CLI in Lỗi: Lịch sử xem đang trống. |
+| Nhập mục cũ | Chọn 4; nhập tên | Nếu còn chỗ, thêm vào đầu (head) và in Đã nhập `<tên>` vào đầu lịch sử. | Tên rỗng hoặc dài hơn 40: Lỗi: Tên phim phải có từ 1 đến 40 ký tự. Tên hợp lệ nhưng đã đủ 6 mục: Lỗi: Lịch sử đã đủ 6 mục, không nhập thêm mục cũ. Tên được kiểm tra trước giới hạn. |
+| Thoát | Chọn 5 | In Hẹn gặp lại trên Galaxy Play! và kết thúc | — |
+| Chọn chức năng | Số từ 1 đến 5 | Chuyển tới chức năng tương ứng | Không chuyển được chữ thành số: Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5. Số ngoài khoảng: Lựa chọn không hợp lệ. |
 
-Hai hàm xóa node của cấu trúc dữ liệu ném `IndexError("danh sách rỗng, không có phần tử để xóa")` nếu rỗng. Hàm nghiệp vụ `undo_last` chuyển tình huống đó thành lỗi nghiệp vụ đã nêu để CLI hiển thị thông báo phù hợp. Mọi lỗi nhập liệu ở CLI đều được báo và vòng lặp tiếp tục.
+Hai hàm xóa node của cấu trúc dữ liệu ném IndexError("danh sách rỗng, không có phần tử để xóa") nếu rỗng. Hàm nghiệp vụ undo_last chuyển tình huống đó thành lỗi nghiệp vụ đã nêu để CLI hiển thị thông báo phù hợp. Mọi lỗi nhập liệu ở CLI đều được báo và vòng lặp tiếp tục.
 
 ## 2. Luồng chương trình
 
 1. Tạo lịch sử mẫu gồm bốn mục theo thứ tự cũ nhất đến mới nhất.
 2. In menu chính, đọc lựa chọn; dữ liệu không hợp lệ được báo và quay lại menu.
 3. Với lựa chọn xem, in theo chiều được chọn và số mục hiện có.
-4. Với lựa chọn xem phim, chuẩn hóa/kiểm tra tên, nối vào `tail`; nếu vượt 6, xóa `head`.
-5. Với lựa chọn xóa vừa xem, xóa `tail`. Với nhập mục cũ, kiểm tra tên rồi kiểm tra sức chứa và thêm vào `head`.
+4. Với lựa chọn xem phim, chuẩn hóa/kiểm tra tên, nối vào tail; nếu vượt 6, xóa head.
+5. Với lựa chọn xóa vừa xem, xóa tail. Với nhập mục cũ, kiểm tra tên rồi kiểm tra sức chứa và thêm vào head.
 6. Sau mỗi thao tác, quay lại menu; lựa chọn 5 in lời chào và dừng.
 
 ## 3. Sơ đồ prev, next
